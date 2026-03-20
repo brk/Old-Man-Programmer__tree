@@ -81,8 +81,6 @@ void xml_fillinfo(struct _info *ent)
 
 void xml_intro(void)
 {
-  extern char *_nl;
-
   fprintf(outfile,"<?xml version=\"1.0\"");
   if (charset) fprintf(outfile," encoding=\"%s\"",charset);
   fprintf(outfile,"?>%s<tree>%s",_nl,_nl);
@@ -171,8 +169,6 @@ void xml_close(struct _info *file, int level, int needcomma)
 
 void xml_report(struct totals tot)
 {
-  extern char *_nl;
-
   xml_indent(0); fprintf(outfile,"<report>%s", _nl);
   if (flag.du) {
     xml_indent(1); fprintf(outfile,"<size>%lld</size>%s", (long long int)tot.size, _nl);

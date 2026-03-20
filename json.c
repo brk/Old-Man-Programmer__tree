@@ -21,6 +21,7 @@ extern struct Flags flag;
 extern const mode_t ifmt[];
 extern const char *ftype[];
 extern FILE *outfile;
+extern char *_nl;
 
 /*  JSON code courtesy of Florian Sesser <fs@it-agenten.com>
 [
@@ -99,13 +100,11 @@ void json_fillinfo(struct _info *ent)
 
 void json_intro(void)
 {
-  extern char *_nl;
   fprintf(outfile, "[%s", flag.noindent? "" : _nl);
 }
 
 void json_outtro(void)
 {
-  extern char *_nl;
   fprintf(outfile, "%s]\n", flag.noindent? "" : _nl);
 }
 
@@ -174,7 +173,6 @@ int json_error(char *error)
 void json_newline(struct _info *file, int level, int postdir, int needcomma)
 {
   UNUSED(file);UNUSED(level);UNUSED(postdir);
-  extern char *_nl;
 
   fprintf(outfile, "%s%s", needcomma? "," : "", _nl);
 }
