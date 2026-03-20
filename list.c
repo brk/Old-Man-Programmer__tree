@@ -156,7 +156,7 @@ struct totals listdir(char *dirname, struct _info **dir, int lev, dev_t dev, boo
   if (dir == NULL || *dir == NULL) return tot;
 
   for(n=0; dir[n]; n++);
-  if (topsort) qsort(dir, (size_t)n, sizeof(struct _info *), (int (*)(const void *, const void *))topsort);
+  //if (topsort) qsort(dir, (size_t)n, sizeof(struct _info *), (int (*)(const void *, const void *))topsort);
 
   dirs[lev] = *(dir+1)? 1 : 2;
 

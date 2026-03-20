@@ -194,7 +194,7 @@ struct _info **fprune(struct _info *head, const char *path, bool matched, bool r
     }
     dir[count] = NULL;
 
-    if (topsort && count > 1) qsort(dir,count,sizeof(struct _info *), (int (*)(const void *, const void *))topsort);
+    //if (topsort && count > 1) qsort(dir,count,sizeof(struct _info *), (int (*)(const void *, const void *))topsort);
   }
 
   if (ig != NULL) ig = flush_filterstack();
