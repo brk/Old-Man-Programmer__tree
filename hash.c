@@ -25,7 +25,8 @@ struct xtable {
   unsigned int xid;
   char *name;
   struct xtable *nxt;
-} *gtable[256], *utable[256];
+};
+struct xtable *gtable[256], *utable[256];
 
 struct inotable {
   ino_t inode;
